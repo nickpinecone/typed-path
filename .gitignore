@@ -1,4 +1,12 @@
-**DotSettings**
-**/bin/
-**/obj/
+# .NET Core build folders
+bin/
+obj/
+
+# User-specific stuff
 .idea/
+
+# macOS
+.DS_Store
+
+# Nupkg folders
+artifacts/
