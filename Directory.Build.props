@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.1.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <Authors>Nick Pinecone</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/nickpinecone/typed-path</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="TypedPath.Version" Value="$(Version)" />
+    <!-- Same setting the packaged props adds for NuGet consumers. -->
+    <CompilerVisibleProperty Include="ProjectDir" />
+  </ItemGroup>
+</Project>

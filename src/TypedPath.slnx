@@ -1,4 +1,5 @@
-﻿<Solution>
+<Solution>
   <Project Path="TypedPath.Sample\TypedPath.Sample.csproj" Type="C#" />
   <Project Path="TypedPath.SourceGen\TypedPath.SourceGen.csproj" Type="C#" />
+  <Project Path="TypedPath.SourceGen.Tests\TypedPath.SourceGen.Tests.csproj" Type="C#" />
 </Solution>

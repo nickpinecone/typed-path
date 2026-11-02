@@ -1,0 +1,9 @@
+<Project>
+  <!--
+    The generator needs the project directory to turn absolute AdditionalFiles paths into
+    project-relative values. MSBuild only forwards properties listed as CompilerVisibleProperty.
+  -->
+  <ItemGroup>
+    <CompilerVisibleProperty Include="ProjectDir" />
+  </ItemGroup>
+</Project>
