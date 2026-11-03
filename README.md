@@ -161,7 +161,7 @@ Folders whose names sanitize to the same identifier (`my-docs` and `my_docs`) ar
 ## Diagnostics
 
 | ID | Severity | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | TP001 | Error | The `[TypedPath]` class is not `partial`. |
 | TP002 | Error | A `Wrap` method exists but cannot be used (it must be `static`, return `string` and take one `string`). |
 | TP003 | Warning | The `[TypedPath]` path matched no `AdditionalFiles`. |
@@ -200,21 +200,6 @@ dotnet_diagnostic.TP004.severity = none
 - Folder names are always PascalCased; `originalFilename` applies to file names only, so
   there is no opt-out for folder casing.
 
-## Upgrading to 1.1.0
-
-- Generated values used to be built from the **class name** rather than the attribute
-  path, so `[TypedPath("Assets/SubFolder")] class SubFolder` produced
-  `SubFolder/logo.svg`. Values now start at the attribute path. If your `Wrap`
-  implementation relies on the prefix, update it.
-- Folder names are PascalCased: `Assets.subfolder.Logo` became
-  `Assets.Subfolder.Logo`.
-- `Wrap` is optional, and `ITypedPath` is now an empty marker interface instead of one
-  with a `static abstract` member. The generated code no longer requires C# 11 or a .NET 7
-  runtime. Code that used the interface as a constraint and called `T.Wrap(...)` — for
-  example `static string F<T>() where T : ITypedPath` — no longer compiles; call the
-  concrete `Wrap` instead.
-- Without `Wrap`, members are `const` instead of `static readonly`.
-
 ## Building and releasing
 
 The solution is `src/TypedPath.slnx`.
@@ -226,7 +211,7 @@ The solution is `src/TypedPath.slnx`.
 NUGET_API_KEY=... ./scripts/publish.sh    # build + test + pack + push to nuget.org
 ```
 
-The version is the `<Version>` element in `Directory.Build.props`. `publish.sh` refuses to
+The version is the `<Version>` element in `src/Directory.Build.props`. `publish.sh` refuses to
 run with a dirty working tree and skips packages that already exist on the feed.
 
 Building this repository requires the .NET 10 SDK (the sample targets `net10.0`). Consuming

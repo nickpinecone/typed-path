@@ -4,7 +4,7 @@
 # Usage:
 #   NUGET_API_KEY=... ./scripts/publish.sh
 #
-# The version comes from <Version> in Directory.Build.props. The working tree must be clean.
+# The version comes from <Version> in src/Directory.Build.props. The working tree must be clean.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -19,9 +19,9 @@ if [[ -n "$(git status --porcelain)" ]]; then
     exit 1
 fi
 
-version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -n 1)"
+version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Directory.Build.props | head -n 1)"
 if [[ -z "$version" ]]; then
-    echo "error: could not read <Version> from Directory.Build.props" >&2
+    echo "error: could not read <Version> from src/Directory.Build.props" >&2
     exit 1
 fi
 
